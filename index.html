@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Looplet — Catch the loop.</title>
+    <meta name="description" content="Looplet is a tiny, cozy loop-sort puzzle. Send cups to catch beads on a glowing loop. Daily loop, Zen and Rush modes. No ads, no tracking, plays offline." />
+    <meta name="theme-color" content="#15122E" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="alternate" hreflang="en" href="?lang=en" />
+    <link rel="alternate" hreflang="ar" href="?lang=ar" />
+    <link rel="alternate" hreflang="es" href="?lang=es" />
+    <meta property="og:title" content="Looplet — Catch the loop." />
+    <meta property="og:description" content="A tiny, cozy loop-sort puzzle for iPhone and Android. No ads, no tracking." />
+    <meta property="og:image" content="assets/og.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- No external fonts, scripts or analytics: this page makes zero third-party requests. -->
+    <style>
+      :root {
+        --ink: #15122e; --ink2: #1f1a47; --track: #2b2560; --edge: #3a3380;
+        --cream: #fff4e6; --muted: #a9a1e0; --saffron: #ffc24b; --coral: #ff6b6b;
+        --mint: #3ddc97; --sky: #4cc9f0; --iris: #9b7bff; --rose: #ff7ac6; --lime: #b8e05a;
+        --font: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI Rounded", system-ui, "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0; color: var(--cream); font: 600 17px/1.55 var(--font);
+        background: radial-gradient(120% 60% at 50% 0%, #2a2363 0%, var(--ink) 62%) no-repeat, var(--ink);
+        min-height: 100vh;
+      }
+      a { color: var(--saffron); }
+      :focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; border-radius: 8px; }
+      .skip { position: absolute; inset-inline-start: 12px; top: -60px; background: var(--saffron); color: var(--ink); padding: 8px 14px; border-radius: 10px; font-weight: 800; z-index: 9; }
+      .skip:focus { top: 12px; }
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
+
+      /* top bar */
+      .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: max(14px, env(safe-area-inset-top)) 0 6px; }
+      .brand { display: flex; align-items: center; gap: 10px; color: var(--cream); text-decoration: none; font-weight: 800; font-size: 19px; }
+      .brand img { width: 34px; height: 34px; border-radius: 9px; }
+      .langs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--ink2); border: 1px solid var(--edge); }
+      .langs button {
+        font: 700 14px/1 var(--font); color: var(--muted); background: none; border: 0; border-radius: 999px;
+        padding: 9px 12px; min-height: 36px; cursor: pointer;
+      }
+      .langs button[aria-pressed="true"] { background: var(--saffron); color: var(--ink); }
+
+      /* hero */
+      .hero { display: grid; gap: 28px; align-items: center; padding: 28px 0 48px; grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .copy { display: grid; gap: 16px; justify-items: center; }
+      .wordmark { width: min(340px, 78vw); height: auto; display: block; }
+      h1 { margin: 0; font-size: clamp(36px, 8vw, 60px); line-height: 1.05; font-weight: 800; letter-spacing: -0.025em; }
+      [dir="rtl"] h1, [dir="rtl"] h2 { letter-spacing: 0; }
+      h1 em, h2 em { font-style: normal; color: var(--saffron); }
+      .sub { margin: 0; color: var(--muted); max-width: 36ch; font-size: 18px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; list-style: none; margin: 0; padding: 0; }
+      .chips li { font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid var(--edge); color: var(--cream); }
+      .chips li::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); margin-inline-end: 8px; vertical-align: 1px; }
+      .badges { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 4px; }
+      .badge {
+        display: inline-flex; align-items: center; gap: 10px; min-width: 186px; padding: 11px 18px; min-height: 56px;
+        border-radius: 14px; background: #000; color: #fff; text-decoration: none; border: 1px solid #5a5a5a;
+        font-size: 12px; line-height: 1.15; text-align: start;
+      }
+      .badge b { display: block; font-size: 19px; }
+      .badge svg { width: 26px; height: 26px; flex: none; }
+      .badge[aria-disabled="true"] { opacity: .8; cursor: default; }
+      .soon { font-size: 14px; color: var(--muted); margin: 0; }
+
+      /* phone + video */
+      .phone { position: relative; margin: 0; width: min(300px, 74vw); aspect-ratio: 444 / 960; border-radius: 40px; padding: 10px;
+        background: linear-gradient(160deg, #2b2560, #1a163d); box-shadow: 0 0 0 1px var(--edge), 0 30px 80px rgba(0,0,0,.55), 0 0 120px rgba(155,123,255,.18); }
+      .phone video, .phone img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 31px; background: #1a0b1f; }
+      .vbtn {
+        position: absolute; inset-inline-end: 18px; bottom: 18px; width: 44px; height: 44px; border-radius: 50%;
+        border: 1px solid var(--edge); background: rgba(21,18,46,.82); color: var(--cream); display: grid; place-items: center; cursor: pointer;
+      }
+      .vbtn svg { width: 18px; height: 18px; }
+      .vbtn[hidden] { display: none; }
+
+      /* features */
+      h2 { font-size: clamp(26px, 4.4vw, 36px); margin: 0 0 18px; font-weight: 800; letter-spacing: -0.02em; text-align: center; }
+      .features { list-style: none; padding: 0; margin: 0 0 56px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+      .features li { background: var(--ink2); border: 1px solid var(--edge); border-radius: 20px; padding: 18px 18px 18px; padding-inline-start: 58px; position: relative; }
+      .features li::before { content: ""; position: absolute; inset-inline-start: 18px; top: 21px; width: 22px; height: 22px; border-radius: 50%; border: 6px solid var(--dot, var(--saffron)); }
+      .features h3 { font-size: 18px; margin: 0 0 4px; font-weight: 800; }
+      .features p { margin: 0; color: var(--muted); font-weight: 600; font-size: 16px; }
+      .promise { text-align: center; background: linear-gradient(180deg, var(--ink2), transparent); border: 1px solid var(--edge); border-radius: 26px; padding: 30px 20px; margin: 0 0 48px; }
+      .promise p { margin: 0 auto; max-width: 52ch; color: var(--muted); }
+      footer { border-top: 1px solid var(--edge); padding: 20px 0 max(28px, env(safe-area-inset-bottom)); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+      footer a { color: var(--cream); }
+
+      @media (min-width: 860px) {
+        .hero { grid-template-columns: 1.15fr 1fr; text-align: start; justify-items: start; padding: 48px 0 72px; }
+        .copy { justify-items: start; }
+        .chips, .badges { justify-content: flex-start; }
+        .phone { justify-self: center; width: 320px; }
+      }
+      @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+    <div class="wrap">
+      <nav class="top" aria-label="Looplet">
+        <a class="brand" href="./"><img src="assets/favicon.svg" width="34" height="34" alt="" /><span>Looplet</span></a>
+        <div class="langs" role="group" aria-label="Language" data-i18n-aria="lang">
+          <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button>
+          <button type="button" data-lang="es" lang="es" aria-pressed="false">Español</button>
+        </div>
+      </nav>
+
+      <main id="main">
+        <section class="hero" aria-labelledby="tagline">
+          <div class="copy">
+            <img class="wordmark" src="assets/wordmark.png" width="340" height="123" alt="Looplet" />
+            <h1 id="tagline" data-i18n-html="tagline">Catch the <em>loop</em>.</h1>
+            <p class="sub" data-i18n="sub">A tiny, cozy loop-sort puzzle. Beads circle a glowing loop: send a cup and it catches every bead of its color. Three of a kind pops.</p>
+            <ul class="chips">
+              <li data-i18n="chipAds">No ads</li>
+              <li data-i18n="chipTrack">No tracking</li>
+              <li data-i18n="chipOffline">Plays offline</li>
+            </ul>
+            <div class="badges">
+              <!-- STORE_LINKS: replace href="#" with the live store URLs (and the official badge art) and remove aria-disabled once published. -->
+              <a class="badge" href="#" aria-disabled="true" id="badge-ios">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.9-1.1-2.9-4.3zM13.9 5.4c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+                <span><span data-i18n="ios">Download on the</span><b>App Store</b></span>
+              </a>
+              <a class="badge" href="#" aria-disabled="true" id="badge-play">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ddc97" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#4cc9f0" d="m16.8 8.6-3.4 3.4-9.8-9.7c.2-.1.5-.1.8 0l12.4 6.3z"/><path fill="#ff6b6b" d="m16.8 15.4-12.4 6.3c-.3.1-.6.1-.8 0l9.8-9.7 3.4 3.4z"/><path fill="#ffc24b" d="m20.4 13.2-3.6 2.2-3.4-3.4 3.4-3.4 3.6 2.2c.8.5.8 1.9 0 2.4z"/></svg>
+                <span><span data-i18n="play">Get it on</span><b>Google Play</b></span>
+              </a>
+            </div>
+            <p class="soon" data-i18n="soon">Coming soon to iPhone and Android.</p>
+          </div>
+
+          <figure class="phone">
+            <!-- Video files live in site/media/ (gitignored; made by `node scripts/marketing/preview-video.mjs`). Loaded only when visible. -->
+            <video id="preview" muted loop playsinline preload="none" width="444" height="960"
+              poster="assets/preview-poster.webp" aria-label="Gameplay preview" data-i18n-aria="video"
+              data-webm="media/looplet-preview.webm" data-mp4="media/looplet-preview.mp4"></video>
+            <button class="vbtn" type="button" hidden aria-label="Pause video" data-i18n-aria="pause"></button>
+          </figure>
+        </section>
+
+        <section aria-labelledby="inside">
+          <h2 id="inside" data-i18n="inside">What's inside</h2>
+          <ul class="features">
+            <li style="--dot: var(--saffron)"><h3 data-i18n="f1t">One-tap play</h3><p data-i18n="f1">Tap a cup and it docks by the loop, catching every passing bead of its color. Three of a kind pops.</p></li>
+            <li style="--dot: var(--coral)"><h3 data-i18n="f2t">Chain reactions</h3><p data-i18n="f2">Pop cups in quick succession to build combos and earn bonus coins.</p></li>
+            <li style="--dot: var(--iris)"><h3 data-i18n="f3t">A twist every chapter</h3><p data-i18n="f3">Hidden cups, locked docks and a new look for each chapter, from cozy to clever.</p></li>
+            <li style="--dot: var(--sky)"><h3 data-i18n="f4t">Daily loop</h3><p data-i18n="f4">One fresh puzzle a day, the same for everyone. Keep your streak alive.</p></li>
+            <li style="--dot: var(--mint)"><h3 data-i18n="f5t">Zen and Rush</h3><p data-i18n="f5">Unwind in Zen mode with no timer and no jams, or race 90 seconds in Rush.</p></li>
+            <li style="--dot: var(--rose)"><h3 data-i18n="f6t">Skins and trophies</h3><p data-i18n="f6">Collect bead skins and trophies with coins you earn by playing. Nothing costs real money.</p></li>
+            <li style="--dot: var(--lime)"><h3 data-i18n="f7t">Always a way through</h3><p data-i18n="f7">Every level is checked by a solver. Undo and hints help when you're stuck.</p></li>
+            <li style="--dot: #ecEAff"><h3 data-i18n="f8t">Made for everyone</h3><p data-i18n="f8">Every bead color has its own symbol, motion can be calmed, and it plays in English, Arabic and Spanish.</p></li>
+          </ul>
+        </section>
+
+        <section class="promise" aria-labelledby="honest">
+          <h2 id="honest" data-i18n-html="honestT">Honest by <em>design</em></h2>
+          <p data-i18n="honest">No ads, no tracking, no account. Coins are earned by playing, never sold, and your progress stays on your device.</p>
+        </section>
+      </main>
+
+      <footer>
+        <span>&copy; 2026 Gallexa</span>
+        <span><a href="support.html">Support</a> · <a href="privacy.html" data-i18n="privacy">Privacy policy</a></span>
+      </footer>
+    </div>
+
+    <script>
+      // Translations (English is the HTML itself). Keep terms in sync with src/i18n.
+      const T = {
+        ar: {
+          title: 'لوبلت — التقط الحلقة.',
+          skip: 'انتقل إلى المحتوى', lang: 'اللغة',
+          tagline: 'التقط <em>الحلقة</em>.',
+          sub: 'لغز صغير وهادئ لترتيب الخرز. يدور الخرز حول حلقة مضيئة: أرسل كوبًا فيلتقط كل خرزة من لونه، وثلاث خرزات متشابهة تفقعه.',
+          chipAds: 'بلا إعلانات', chipTrack: 'بلا تتبّع', chipOffline: 'تعمل دون إنترنت',
+          ios: 'حمّله من', play: 'احصل عليه من', soon: 'قريبًا على آيفون وأندرويد.',
+          video: 'عرض من اللعب', pause: 'إيقاف الفيديو مؤقتًا', resume: 'تشغيل الفيديو',
+          inside: 'ماذا ستجد',
+          f1t: 'اللعب بلمسة', f1: 'المس كوبًا فيرسو بجانب الحلقة ويلتقط كل خرزة تمرّ من لونه. ثلاث خرزات متشابهة تفقعه.',
+          f2t: 'تفاعلات متسلسلة', f2: 'افقع الأكواب بسرعة متتالية لتصنع كومبو وتكسب عملات إضافية.',
+          f3t: 'تحدٍّ في كل فصل', f3: 'أكواب مخفية ومراسٍ مقفلة وأجواء جديدة لكل فصل، من الهادئ إلى الذكي.',
+          f4t: 'حلقة اليوم', f4: 'لغز جديد كل يوم، هو نفسه للجميع. حافظ على سلسلة أيامك.',
+          f5t: 'الهدوء والسباق', f5: 'استرخِ في وضع الهدوء بلا مؤقت ولا تعطّل، أو سابق الوقت ٩٠ ثانية في وضع السباق.',
+          f6t: 'أشكال وجوائز', f6: 'اجمع أشكال الخرز والجوائز بعملات تكسبها باللعب. لا شيء يكلّف مالًا حقيقيًا.',
+          f7t: 'هناك مخرج دائمًا', f7: 'كل مستوى مُختبَر بحلّال آلي، والتراجع والتلميحات تساعدك حين تعلَق.',
+          f8t: 'للجميع', f8: 'لكل لون خرز رمزه الخاص، ويمكن تهدئة الحركة، واللعبة متوفرة بالعربية والإنجليزية والإسبانية.',
+          honestT: 'صادقة <em>بالتصميم</em>',
+          honest: 'بلا إعلانات ولا تتبّع ولا حساب. العملات تُكسب باللعب ولا تُباع، ويبقى تقدّمك على جهازك.',
+          privacy: 'سياسة الخصوصية',
+        },
+        es: {
+          title: 'Looplet — Atrapa el bucle.',
+          skip: 'Saltar al contenido', lang: 'Idioma',
+          tagline: 'Atrapa el <em>bucle</em>.',
+          sub: 'Un puzle pequeño y acogedor. Las cuentas giran por un bucle brillante: envía un vaso y atrapará cada cuenta de su color. Tres iguales y ¡pop!',
+          chipAds: 'Sin anuncios', chipTrack: 'Sin rastreo', chipOffline: 'Juega sin conexión',
+          ios: 'Descárgalo en el', play: 'Disponible en', soon: 'Muy pronto en iPhone y Android.',
+          video: 'Vista previa del juego', pause: 'Pausar vídeo', resume: 'Reproducir vídeo',
+          inside: 'Qué encontrarás',
+          f1t: 'Juega con un toque', f1: 'Toca un vaso y se coloca junto al bucle, atrapando cada cuenta de su color. Tres iguales y explota.',
+          f2t: 'Reacciones en cadena', f2: 'Revienta vasos seguidos para encadenar combos y ganar monedas extra.',
+          f3t: 'Un giro en cada capítulo', f3: 'Vasos ocultos, muelles bloqueados y un ambiente nuevo en cada capítulo: de acogedor a ingenioso.',
+          f4t: 'Bucle del día', f4: 'Un puzle nuevo cada día, igual para todos. Mantén viva tu racha.',
+          f5t: 'Zen y Contrarreloj', f5: 'Relájate en modo zen, sin reloj ni atascos, o compite 90 segundos en Contrarreloj.',
+          f6t: 'Estilos y trofeos', f6: 'Colecciona estilos de cuentas y trofeos con monedas que ganas jugando. Nada cuesta dinero real.',
+          f7t: 'Siempre hay salida', f7: 'Cada nivel está verificado por un solucionador. Deshacer y las pistas te ayudan si te atascas.',
+          f8t: 'Para todo el mundo', f8: 'Cada color tiene su propio símbolo, puedes calmar las animaciones y está en español, inglés y árabe.',
+          honestT: 'Honesto por <em>diseño</em>',
+          honest: 'Sin anuncios, sin rastreo, sin cuenta. Las monedas se ganan jugando, nunca se venden, y tu progreso se queda en tu dispositivo.',
+          privacy: 'Política de privacidad',
+        },
+      };
+      const LANGS = ['en', 'ar', 'es'];
+      const EN = { title: document.title, resume: 'Play video' };
+      for (const el of document.querySelectorAll('[data-i18n]')) EN[el.dataset.i18n] = el.textContent;
+      for (const el of document.querySelectorAll('[data-i18n-html]')) EN[el.dataset.i18nHtml] = el.innerHTML;
+      for (const el of document.querySelectorAll('[data-i18n-aria]')) EN[el.dataset.i18nAria] = el.getAttribute('aria-label');
+      let lang = 'en';
+      const s = (k) => (T[lang] && T[lang][k]) || EN[k];
+
+      function setLang(l, save) {
+        lang = LANGS.includes(l) ? l : 'en';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.title = s('title');
+        for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = s(el.dataset.i18n);
+        for (const el of document.querySelectorAll('[data-i18n-html]')) el.innerHTML = s(el.dataset.i18nHtml);
+        for (const el of document.querySelectorAll('[data-i18n-aria]')) el.setAttribute('aria-label', s(el.dataset.i18nAria));
+        for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+        syncButton();
+        if (save) {
+          try { localStorage.setItem('looplet.lang', lang); } catch {}
+          const u = new URL(location.href);
+          u.searchParams.set('lang', lang);
+          history.replaceState(null, '', u);
+        }
+      }
+      for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => setLang(b.dataset.lang, true));
+
+      // Preview video: fetched only when it scrolls into view; autoplays muted unless
+      // the visitor prefers reduced motion or saves data. Always pausable.
+      const video = document.getElementById('preview');
+      const btn = document.querySelector('.vbtn');
+      const icons = {
+        pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+        play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>',
+      };
+      function syncButton() {
+        const playing = !video.paused;
+        btn.innerHTML = playing ? icons.pause : icons.play;
+        btn.setAttribute('aria-label', s(playing ? 'pause' : 'resume'));
+      }
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+      function load() {
+        if (video.dataset.loaded) return;
+        video.dataset.loaded = '1';
+        for (const [type, src] of [['video/webm', video.dataset.webm], ['video/mp4', video.dataset.mp4]]) {
+          const el = document.createElement('source');
+          el.type = type;
+          el.src = src;
+          video.appendChild(el);
+        }
+        // Without a file (site/media not deployed) the poster stays and the button goes.
+        video.lastElementChild.addEventListener('error', () => (btn.hidden = true));
+        if (calm) video.preload = 'metadata';
+        video.load();
+        btn.hidden = false;
+        if (!calm) video.play().catch(() => {});
+      }
+      video.addEventListener('play', syncButton);
+      video.addEventListener('pause', syncButton);
+      btn.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((es) => {
+          for (const e of es) {
+            if (e.isIntersecting) load();
+            if (video.dataset.loaded && !calm && !btn.dataset.user) e.isIntersecting ? video.play().catch(() => {}) : video.pause();
+          }
+        }, { rootMargin: '200px' });
+        io.observe(video);
+        btn.addEventListener('click', () => (btn.dataset.user = '1'));
+      } else load();
+
+      let start = new URLSearchParams(location.search).get('lang');
+      try { start = start || localStorage.getItem('looplet.lang'); } catch {}
+      start = start || (navigator.languages || [navigator.language]).map((l) => String(l).slice(0, 2)).find((l) => LANGS.includes(l)) || 'en';
+      setLang(start, false);
+    </script>
+  </body>
+</html>

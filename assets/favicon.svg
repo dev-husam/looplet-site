@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#2A2363"/><stop offset="1" stop-color="#15122E"/>
+    </radialGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFE3A3"/><stop offset=".55" stop-color="#FFC24B"/><stop offset="1" stop-color="#FFC24B" stop-opacity="0"/>
+    </radialGradient>
+  </defs><rect width="1024" height="1024" fill="url(#bg)"/>
+    <circle cx="490" cy="490" r="250" fill="none" stroke="#2B2560" stroke-width="105"/>
+    <circle cx="490" cy="490" r="302.5" fill="none" stroke="#3A3380" stroke-width="6.25"/>
+    <circle cx="490" cy="490" r="197.5" fill="none" stroke="#3A3380" stroke-width="6.25"/>
+    <circle cx="490" cy="490" r="105" fill="url(#core)"/>
+    <circle cx="529.1" cy="736.9" r="38.8" fill="#FF6B6B"/><circle cx="517.5" cy="723.4" r="12.4" fill="#fff" opacity=".35"/><circle cx="376.5" cy="712.8" r="38.8" fill="#FFC24B"/><circle cx="364.9" cy="699.2" r="12.4" fill="#fff" opacity=".35"/><circle cx="267.2" cy="603.5" r="38.8" fill="#3DDC97"/><circle cx="255.6" cy="589.9" r="12.4" fill="#fff" opacity=".35"/><circle cx="243.1" cy="450.9" r="38.8" fill="#4CC9F0"/><circle cx="231.5" cy="437.3" r="12.4" fill="#fff" opacity=".35"/><circle cx="313.2" cy="313.2" r="38.8" fill="#9B7BFF"/><circle cx="301.6" cy="299.7" r="12.4" fill="#fff" opacity=".35"/><circle cx="450.9" cy="243.1" r="38.8" fill="#FF7AC6"/><circle cx="439.3" cy="229.5" r="12.4" fill="#fff" opacity=".35"/><circle cx="603.5" cy="267.2" r="38.8" fill="#B8E05A"/><circle cx="591.9" cy="253.7" r="12.4" fill="#fff" opacity=".35"/><circle cx="712.8" cy="376.5" r="38.8" fill="#ECEAFF"/><circle cx="701.1" cy="362.9" r="12.4" fill="#fff" opacity=".35"/><circle cx="736.9" cy="529.1" r="38.8" fill="#FF6B6B"/><circle cx="725.3" cy="515.5" r="12.4" fill="#fff" opacity=".35"/>
+    <g transform="translate(744.7 744.7) rotate(-45.0)">
+      <path d="M -63.9375 -52.3125 L 63.9375 -52.3125 L 46.035 52.3125 Q 0 64.86749999999999 -46.035 52.3125 Z" fill="#FFC24B"/>
+      <rect x="-71.6875" y="-64.7125" width="143.375" height="19.375" rx="9.6875" fill="#FFD98A"/>
+    </g><circle cx="685.3" cy="685.3" r="31.0" fill="#FFC24B" stroke="#15122E" stroke-width="7.0"/></svg>
